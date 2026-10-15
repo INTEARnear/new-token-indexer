@@ -5,7 +5,7 @@ use inindexer::{
     near_indexer_primitives::types::{AccountId, BlockHeight},
     near_utils::FtBalance,
     neardata::NeardataProvider,
-    run_indexer, BlockRange, IndexerOptions, PreprocessTransactionsSettings,
+    run_indexer, BlockRange, IndexerOptions,
 };
 use near_min_api::RpcClient;
 use tokio::sync::{Mutex, RwLock};
@@ -93,10 +93,7 @@ async fn detects_tkn_factory() {
         &mut indexer,
         NeardataProvider::mainnet(),
         IndexerOptions {
-            preprocess_transactions: Some(PreprocessTransactionsSettings {
-                prefetch_blocks: 0,
-                postfetch_blocks: 0,
-            }),
+            warm_up_blocks: 50,
             ..IndexerOptions::default_with_range(BlockRange::Range {
                 start_inclusive: 114_625_047,
                 end_exclusive: Some(114_625_060),
@@ -144,10 +141,7 @@ async fn detects_custom_token_contracts() {
         &mut indexer,
         NeardataProvider::mainnet(),
         IndexerOptions {
-            preprocess_transactions: Some(PreprocessTransactionsSettings {
-                prefetch_blocks: 0,
-                postfetch_blocks: 0,
-            }),
+            warm_up_blocks: 50,
             ..IndexerOptions::default_with_range(BlockRange::Range {
                 start_inclusive: 124_593_976,
                 end_exclusive: Some(124_593_980),
@@ -195,10 +189,7 @@ async fn does_not_detect_non_ft_contrats() {
         &mut indexer,
         NeardataProvider::mainnet(),
         IndexerOptions {
-            preprocess_transactions: Some(PreprocessTransactionsSettings {
-                prefetch_blocks: 0,
-                postfetch_blocks: 0,
-            }),
+            warm_up_blocks: 50,
             ..IndexerOptions::default_with_range(BlockRange::Range {
                 start_inclusive: 116_538_111,
                 end_exclusive: Some(116_538_113),
@@ -230,10 +221,7 @@ async fn detects_by_events() {
         &mut indexer,
         NeardataProvider::mainnet(),
         IndexerOptions {
-            preprocess_transactions: Some(PreprocessTransactionsSettings {
-                prefetch_blocks: 0,
-                postfetch_blocks: 0,
-            }),
+            warm_up_blocks: 50,
             ..IndexerOptions::default_with_range(BlockRange::Range {
                 start_inclusive: 124_689_355,
                 end_exclusive: Some(124_689_358),
@@ -281,10 +269,7 @@ async fn detects_nep171() {
         &mut indexer,
         NeardataProvider::mainnet(),
         IndexerOptions {
-            preprocess_transactions: Some(PreprocessTransactionsSettings {
-                prefetch_blocks: 0,
-                postfetch_blocks: 0,
-            }),
+            warm_up_blocks: 50,
             ..IndexerOptions::default_with_range(BlockRange::Range {
                 start_inclusive: 132_278_273,
                 end_exclusive: Some(132_278_276),

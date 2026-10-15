@@ -10,10 +10,10 @@ use inindexer::{
     near_indexer_primitives::{
         types::AccountId,
         views::{ActionView, ReceiptEnumView},
-        StreamerMessage,
     },
     near_utils::{EventLogData, FtBalance, FtBurnLog, FtMintLog, FtTransferLog},
-    IncompleteTransaction, TransactionReceipt,
+    transaction_trees::{ExecutedReceipt, TransactionTree},
+    StreamerMessage,
 };
 use near_min_api::{
     types::{Finality, U128},
@@ -51,8 +51,8 @@ impl Nep141Indexer {
 
     pub async fn detect_nep141<T: ContractEventHandler + 'static>(
         &mut self,
-        receipt: &TransactionReceipt,
-        tx: &IncompleteTransaction,
+        receipt: &ExecutedReceipt,
+        tx: &TransactionTree,
         block: &StreamerMessage,
         handler: Arc<T>,
     ) {

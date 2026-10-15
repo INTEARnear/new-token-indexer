@@ -10,10 +10,10 @@ use inindexer::{
     near_indexer_primitives::{
         types::{AccountId, BlockHeight},
         views::{ActionView, ReceiptEnumView},
-        StreamerMessage,
     },
     near_utils::{EventLogData, NftBurnLog, NftMintLog, NftTransferLog},
-    IncompleteTransaction, TransactionReceipt,
+    transaction_trees::{ExecutedReceipt, TransactionTree},
+    StreamerMessage,
 };
 use near_min_api::{types::BlockId, QueryFinality, RpcClient};
 
@@ -36,8 +36,8 @@ impl Nep171Indexer {
 
     pub async fn detect_nep171<T: ContractEventHandler + 'static>(
         &mut self,
-        receipt: &TransactionReceipt,
-        tx: &IncompleteTransaction,
+        receipt: &ExecutedReceipt,
+        tx: &TransactionTree,
         block: &StreamerMessage,
         handler: Arc<T>,
     ) {

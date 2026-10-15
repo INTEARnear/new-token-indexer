@@ -12,11 +12,11 @@ use inindexer::near_indexer_primitives::types::AccountId;
 use inindexer::near_indexer_primitives::types::BlockHeight;
 use inindexer::near_indexer_primitives::views::ExecutionStatusView;
 use inindexer::near_indexer_primitives::CryptoHash;
-use inindexer::near_indexer_primitives::StreamerMessage;
 use inindexer::near_utils::FtBalance;
-use inindexer::IncompleteTransaction;
+use inindexer::transaction_trees::TransactionTree;
 use inindexer::Indexer;
-use inindexer::TransactionReceipt;
+use inindexer::IndexerExecutionOutcomeWithReceipt;
+use inindexer::StreamerMessage;
 use near_min_api::RpcClient;
 use new_nep141::FtMetadata;
 use new_nep141::HandledNep141TokensStorage;
@@ -64,12 +64,15 @@ impl<T: ContractEventHandler> NewTokenIndexer<T> {
 impl<T: ContractEventHandler + 'static> Indexer for NewTokenIndexer<T> {
     type Error = anyhow::Error;
 
-    async fn on_receipt(
+    async fn process_receipt(
         &mut self,
-        receipt: &TransactionReceipt,
-        tx: &IncompleteTransaction,
+        receipt: &IndexerExecutionOutcomeWithReceipt,
+        tx: &TransactionTree,
         block: &StreamerMessage,
     ) -> Result<(), Self::Error> {
+        let receipt = tx
+            .receipt(&receipt.receipt.receipt_id)
+            .expect("The tree has the receipts of the block it comes with");
         if !matches!(
             receipt.receipt.execution_outcome.outcome.status,
             ExecutionStatusView::SuccessReceiptId(_) | ExecutionStatusView::SuccessValue(_)
