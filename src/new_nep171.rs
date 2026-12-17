@@ -57,7 +57,7 @@ impl Nep171Indexer {
                         let handler = Arc::clone(&handler);
                         let rpc_client = self.rpc_client.clone();
                         let context = EventContext {
-                            transaction_id: tx.transaction.transaction.hash,
+                            transaction_id: tx.transaction.outcome.execution_outcome.id,
                             receipt_id: receipt.receipt.receipt.receipt_id,
                             block_height: block.block.header.height,
                             block_timestamp_nanosec: block.block.header.timestamp_nanosec as u128,
@@ -119,7 +119,7 @@ impl Nep171Indexer {
                         .mark_handled(receipt.receipt.receipt.receiver_id.clone())
                         .await;
                     let context = EventContext {
-                        transaction_id: tx.transaction.transaction.hash,
+                        transaction_id: tx.transaction.outcome.execution_outcome.id,
                         receipt_id: receipt.receipt.receipt.receipt_id,
                         block_height: block.block.header.height,
                         block_timestamp_nanosec: block.block.header.timestamp_nanosec as u128,
